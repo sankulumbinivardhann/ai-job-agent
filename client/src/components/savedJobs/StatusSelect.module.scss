@@ -1,0 +1,31 @@
+.select {
+  min-height: 34px;
+  padding: $space-1 $space-6 $space-1 $space-3;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-pill;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  background-color: $color-surface;
+
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.saved {
+  color: $color-primary-hover;
+}
+.applied {
+  color: $color-success;
+}
+.interview {
+  color: $color-warning;
+}
+.rejected {
+  color: $color-neutral;
+}

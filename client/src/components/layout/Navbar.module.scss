@@ -1,0 +1,171 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  background: rgba($color-surface, 0.86);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  max-width: $container-max;
+  height: $navbar-height;
+  margin: 0 auto;
+  padding: 0 $space-4;
+
+  @include up(md) {
+    gap: $space-8;
+    padding: 0 $space-6;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-lg;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-ink;
+  }
+}
+
+.nav {
+  display: none;
+
+  @include up(md) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: $space-1;
+  }
+}
+
+.desktopOnly {
+  display: none;
+
+  @include up(md) {
+    display: inline-flex;
+  }
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-ink;
+  font-size: $font-size-lg;
+
+  @include focus-ring;
+
+  @include up(md) {
+    display: none;
+  }
+}
+
+// Dropdown under the header on small screens
+.mobileMenu {
+  border-top: 1px solid $color-border;
+  background: $color-surface;
+  box-shadow: $shadow-md;
+
+  @include up(md) {
+    display: none;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    padding: $space-2 $space-4 $space-4;
+  }
+
+  .link {
+    width: 100%;
+    padding: $space-3;
+    border: 0;
+    background: none;
+    font-size: $font-size-md;
+    text-align: left;
+  }
+}
+
+.link {
+  display: block;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-ink;
+    background: $color-subtle;
+  }
+
+  @include focus-ring;
+}
+
+.active {
+  color: $color-primary-text;
+  background: $color-primary-soft;
+
+  &:hover {
+    color: $color-primary-text;
+    background: $color-primary-soft;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-left: auto;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.avatar,
+.avatarFallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avatarFallback {
+  display: grid;
+  place-items: center;
+  background: $color-primary-soft;
+  color: $color-primary-text;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+}
+
+.name {
+  display: none;
+  max-width: 16ch;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  @include truncate;
+
+  @include up(md) {
+    display: block;
+  }
+}

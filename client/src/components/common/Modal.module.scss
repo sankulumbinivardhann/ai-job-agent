@@ -1,0 +1,62 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  background: rgba($color-ink, 0.45);
+  animation: fade 160ms ease both;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: $color-surface;
+  box-shadow: $shadow-lg;
+  overflow: hidden;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+
+  .panel {
+    width: min(560px, 100%);
+    max-height: calc(100vh - #{$space-8});
+    border-radius: $radius-lg;
+  }
+}
+
+// Full screen on phones, right-hand panel from md up
+.side {
+  justify-content: flex-end;
+
+  .panel {
+    width: 100%;
+    height: 100%;
+    animation: slide 220ms ease both;
+
+    @include up(md) {
+      width: min(640px, 92vw);
+      border-radius: $radius-lg 0 0 $radius-lg;
+    }
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,42 @@
+.summary {
+  display: flex;
+  gap: $space-2;
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-ink;
+  font-size: $font-size-sm;
+}
+
+.grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: minmax(0, 1fr);
+  transition: opacity $transition-base;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+
+    > * {
+      flex: 1;
+    }
+  }
+}
+
+.refreshing {
+  opacity: 0.55;
+}
+
+.back {
+  margin-top: $space-8;
+  font-size: $font-size-sm;
+}

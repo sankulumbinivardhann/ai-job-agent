@@ -1,0 +1,127 @@
+.bar {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-4;
+  margin-bottom: $space-5;
+
+  @include up(md) {
+    padding: $space-4 $space-5;
+  }
+}
+
+.controls {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: 1.3fr 1.3fr auto 1fr;
+    align-items: end;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  label {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  output {
+    font-weight: $font-weight-bold;
+    color: $color-primary-text;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type='search'],
+  select {
+    min-height: 40px;
+    padding: $space-2 $space-3;
+    border: 1px solid $color-border-strong;
+    border-radius: $radius-md;
+    background: $color-surface;
+
+    &:focus-visible {
+      outline: 3px solid $color-focus;
+      outline-offset: 0;
+    }
+  }
+
+  input[type='range'] {
+    width: 100%;
+    min-height: 40px;
+    accent-color: $color-primary-text;
+
+    @include focus-ring;
+  }
+}
+
+.toggleField {
+  flex-direction: row;
+  align-items: center;
+  gap: $space-2;
+  min-height: 40px;
+}
+
+// Checkbox styled as a switch; keeps native semantics and keyboard support
+.switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: $radius-pill;
+  background: $color-border-strong;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $color-surface;
+    box-shadow: $shadow-sm;
+    transition: transform $transition-fast;
+  }
+
+  &:checked {
+    background: $color-primary;
+
+    &::after {
+      transform: translateX(18px);
+    }
+  }
+
+  @include focus-ring;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  min-height: 34px;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-ink;
+  }
+}

@@ -1,0 +1,41 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-2;
+  padding: $space-10 $space-6;
+  border: 1px dashed $color-primary-line;
+  border-radius: $radius-lg;
+  background: $color-subtle;
+}
+
+.compact {
+  padding: $space-6 $space-4;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: $space-2;
+  border-radius: 50%;
+  background: $color-primary-soft;
+  color: $color-primary-text;
+}
+
+.title {
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+}
+
+.description {
+  max-width: 42ch;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.action {
+  margin-top: $space-3;
+}

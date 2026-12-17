@@ -1,0 +1,88 @@
+// Design tokens. All colors meet WCAG AA contrast on their intended backgrounds.
+
+// Brand + neutrals: a white interface with light purple reserved for actions,
+// selection and focus. Text colors are violet-tinted rather than neutral grey.
+$color-ink: #201b33;
+$color-primary: #7559dd; // filled buttons (white text, 5:1)
+$color-primary-hover: #6849d0;
+$color-primary-soft: #f3effe; // soft buttons, active nav, selected states
+$color-primary-line: #e2dafb; // borders on soft surfaces
+$color-primary-text: #5b45c4; // links and text on soft purple (5.9:1)
+
+$color-bg: #ffffff;
+$color-surface: #ffffff;
+$color-subtle: #f8f7fc; // quiet panels, hover rows
+$color-border: #ece9f3;
+$color-border-strong: #d9d4e6;
+
+$color-text: #2a2540;
+$color-text-muted: #6b6580;
+$color-text-inverse: #ffffff;
+
+// Status
+$color-success: #18794e;
+$color-success-soft: #e9f6ef;
+$color-warning: #8a5a00;
+$color-warning-soft: #fcf3dc;
+$color-danger: #b42318;
+$color-danger-soft: #fdeceb;
+$color-neutral: #5e5873;
+$color-neutral-soft: #f2f1f6;
+
+$color-focus: #8b74e8;
+
+// Typography
+$font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-md: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.375rem;
+$font-size-2xl: 1.75rem;
+$font-size-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.2;
+$line-height-base: 1.55;
+
+// Spacing scale (4px base)
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+
+// Radii
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-pill: 999px;
+
+// Elevation
+// Shadows are tinted with the brand purple instead of grey
+$shadow-sm: 0 1px 2px rgba(48, 32, 112, 0.05);
+$shadow-md: 0 8px 24px -8px rgba(92, 64, 190, 0.16);
+$shadow-lg: 0 28px 64px -20px rgba(72, 48, 160, 0.28);
+
+// Layout
+$container-max: 1180px;
+$navbar-height: 64px;
+
+$transition-fast: 120ms ease;
+$transition-base: 200ms ease;
+
+$z-navbar: 100;
+$z-overlay: 900;
+$z-modal: 1000;

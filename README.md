@@ -1,0 +1,227 @@
+# JobAgent
+
+An AI-assisted job search app. You sign in with Google, upload your resume, say what role you want and where, and an agent goes off and finds openings that fit. It searches several job boards, removes duplicates, scores each job against your resume and shows you which ones are worth your time.
+
+I built it because job hunting usually means opening the same five sites every morning, retyping the same search and skimming through dozens of postings that are obviously wrong. I wanted something that does the boring part and tells me *why* a job is or isn't a good match.
+
+It never applies to anything on your behalf. It finds and ranks jobs, and you always apply yourself on the original posting.
+
+## What it does
+
+- **Reads your resume.** Upload a PDF and it pulls out your skills, years of experience and past roles. You can edit any of it if it got something wrong.
+- **Searches for you.** Give it a role, a location and your experience. The agent (Gemini) decides which searches to run, for example "Full Stack Developer", "MERN Developer" and "React Node.js Developer", and widens the search if it doesn't find enough good matches.
+- **Shows its work live.** While a search runs you can watch each step as it happens: which query it ran, how many jobs came back, how many duplicates it dropped.
+- **Scores every job.** Each job gets a match score out of 100, a short reason, and a list of the skills you have and the ones you're missing.
+- **Filters and sorting.** You can filter by minimum score, location and whether the salary is listed, and sort by match or by date. Filters are kept in the URL, so a reload doesn't lose them.
+- **My jobs board.** Save jobs and move them through Saved, Applied, Interview and Rejected, with your own notes on each one.
+- **Cover letters.** Drafts a letter for a specific job using only what's actually in your resume. You can edit it, copy it, or export it straight to Google Docs.
+- **History.** Every past search is kept, so you can reopen its results or its activity log without searching again.
+
+## Tech stack
+
+**Frontend:** React 19, Vite, React Router, SCSS modules
+
+**Backend:** Node.js, Express 5 in an MVC structure, MongoDB with Mongoose
+
+**Auth:** Google OAuth through Passport, with sessions stored in MongoDB
+
+**AI:** Google Gemini, using function calling for the agent and structured output for scoring
+
+**Job data:** JSearch on RapidAPI, behind a small MCP server
+
+**Other services:** Cloudinary for resume PDFs, the Google Drive API for Docs export
+
+## How the search agent works
+
+The interesting part of the project is how the agent gets its data. Job search is exposed as a tool through an **MCP server** (`server/src/mcp-servers/job-search`). The agent never talks to the job API directly. It only sees the tools the MCP server offers (`search_jobs` and `get_job_details`) and decides when and how to call them.
+
+A typical run goes like this:
+
+1. Gemini gets your target role, location and resume summary, and plans 3–4 different searches.
+2. Each search goes through the MCP server, which calls JSearch and returns cleaned-up results.
+3. The backend validates the results, drops duplicates, scores the jobs in small batches and saves them. Gemini doesn't get the raw job list back, only a short summary such as "9 new jobs, 3 strong matches, AWS is a common missing skill".
+4. If there are fewer than 5 strong matches, the agent tries broader queries, for up to 3 rounds.
+5. Every step is streamed to the browser over Server-Sent Events.
+
+The backend enforces hard limits: 3 rounds, 15 tool calls and 2 minutes per search. You can also cancel a search at any time, and everything found up to that point is kept.
+
+Because the MCP server is a separate package with no backend imports, you can also plug it into other MCP clients such as Claude Desktop or Cursor (see its own README).
+
+## Project structure
+
+```
+job-agent/
+├── client/                  React app
+│   └── src/
+│       ├── api/             API calls, one file per resource
+│       ├── components/      UI grouped by feature (jobs, search, resume, ...)
+│       ├── pages/           one file per route
+│       ├── hooks/           auth, resume, live search stream, filters
+│       └── styles/          design tokens and base styles
+└── server/                  Express API
+    ├── src/
+    │   ├── config/          env validation, database, sessions, passport
+    │   ├── models/          Mongoose schemas
+    │   ├── controllers/     request handling
+    │   ├── services/        business logic, Gemini, Cloudinary, Google Docs
+    │   ├── routes/
+    │   ├── middlewares/     auth, CSRF, validation, rate limits, errors
+    │   ├── agent/           the agent loop, prompts and MCP client
+    │   └── mcp-servers/
+    │       └── job-search/  the MCP server
+    ├── scripts/seed.js      demo data
+    └── tests/
+```
+
+## Running it locally
+
+### What you need
+
+- Node.js 22 or newer
+- MongoDB, either installed locally or a free Atlas cluster
+- API keys for:
+  - Google Cloud (OAuth client)
+  - Google AI Studio (Gemini)
+  - Cloudinary
+  - RapidAPI (subscribe to JSearch; the free tier is fine for trying it out)
+
+### 1. Install dependencies
+
+```bash
+cd server
+npm install
+cd ../client
+npm install
+```
+
+### 2. Set up Google OAuth
+
+In the Google Cloud Console:
+
+1. Create a project, then set up the **OAuth consent screen** (External). Add yourself as a test user and add the scopes `openid`, `email`, `profile` and `https://www.googleapis.com/auth/drive.file`.
+2. Enable the **Google Drive API**. Docs export needs it.
+3. Create an **OAuth client ID** of type Web application:
+   - Authorized JavaScript origin: `http://localhost:5173`
+   - Redirect URIs: `http://localhost:5173/auth/google/callback` and `http://localhost:5173/auth/google/docs/callback`
+
+The redirect URIs point at the Vite dev server on purpose. Vite proxies `/auth` and `/api` to the backend, so the login cookie stays on one origin.
+
+### 3. Environment variables
+
+Copy the example files and fill them in:
+
+```bash
+cp server/.env.example server/.env
+cp client/.env.example client/.env
+```
+
+In `server/.env`:
+
+```
+NODE_ENV=development
+PORT=4000
+CLIENT_URL=http://localhost:5173
+MONGODB_URI=mongodb://127.0.0.1:27017/job-agent
+
+SESSION_SECRET=            # any random string, 32+ characters
+TOKEN_ENCRYPTION_KEY=      # exactly 64 hex characters, different from the session secret
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_CALLBACK_URL=http://localhost:5173/auth/google/callback
+GOOGLE_DOCS_CALLBACK_URL=http://localhost:5173/auth/google/docs/callback
+
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+RAPIDAPI_KEY=
+RAPIDAPI_JSEARCH_HOST=jsearch.p.rapidapi.com
+```
+
+To generate the two secrets, run this twice:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+In `client/.env`:
+
+```
+VITE_API_BASE_URL=http://localhost:4000
+```
+
+If anything is missing or in the wrong format, the server won't start. It tells you which variable is the problem (never the value).
+
+### 4. Start it
+
+Open two terminals:
+
+```bash
+# terminal 1
+cd server
+npm run dev
+```
+
+```bash
+# terminal 2
+cd client
+npm run dev
+```
+
+Then go to http://localhost:5173 and sign in.
+
+### Useful commands
+
+Run these from the `server` folder:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the unit and security tests. They need no database or keys. |
+| `npm run seed -- --email you@gmail.com` | Fills your account with demo searches, jobs and a cover letter. Sign in once first. |
+| `npm run seed -- --email you@gmail.com --reset` | Removes the demo data again. |
+| `npm run mcp:job-search` | Opens the MCP Inspector so you can try the job search tool on its own. |
+
+## Security
+
+I wanted this to be safe to actually use with a real resume and a real Google account, so a fair amount of effort went here:
+
+- Sessions are stored server-side, in `httpOnly` cookies that are `secure` in production. The session is regenerated on every login.
+- Every request that changes data checks the request origin and a CSRF token.
+- All input is validated with zod, and request bodies are sanitized against NoSQL injection.
+- Every database query is scoped to the signed-in user. Asking for someone else's data gets a 404.
+- Resume uploads must be real PDFs: the mimetype, the extension and the file's first bytes are all checked, with a 5 MB limit. They're stored as private files and opened through short-lived signed links.
+- Google Docs tokens are encrypted at rest (AES-256-GCM) and never sent to the browser. The app only asks for access to files it creates.
+- Resume text and job descriptions are treated as untrusted when sent to Gemini, so text inside a job posting can't steer the agent. Everything the model returns is validated before it's used.
+- There are rate limits on login, searches, AI drafts, uploads and exports, and only one search can run per user at a time.
+- Tokens, cookies and resume text are never written to the logs.
+
+## Deploying
+
+There are a few things to change for production:
+
+- Set `NODE_ENV=production` and replace every `localhost` URL with your real HTTPS ones, both in `.env` and in the Google OAuth client.
+- Build the frontend with `npm run build` in `client/`.
+- Serve the frontend and the API from the same site, for example one domain with a reverse proxy sending `/api` and `/auth` to Node. The login cookie relies on that.
+- Run a single API instance. Live search updates are held in memory, so several instances would need a shared message queue first.
+
+## Common problems
+
+**"Invalid environment configuration" on startup:** a variable in `server/.env` is missing or malformed. The error lists which ones.
+
+**`redirect_uri_mismatch` from Google:** the callback URLs in `.env` have to match the ones in the Google Cloud Console exactly.
+
+**Searches fail straight away:** check your RapidAPI key and that you're subscribed to JSearch. `npm run mcp:job-search` is a quick way to test it on its own.
+
+**"Resume unreadable":** the PDF is a scanned image with no text in it. Export it again from Word or Google Docs as a normal PDF.
+
+**Docs export says the Drive API isn't enabled:** enable it in the same Google Cloud project as your OAuth client.
+
+## What I'd add next
+
+- Email alerts when a saved search finds new strong matches
+- More job sources as extra MCP servers. The agent already discovers tools from `mcp.config.json`.
+- Interview prep notes generated from the job description

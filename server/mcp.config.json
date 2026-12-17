@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "name": "job-search",
+      "description": "Live job openings (JSearch on RapidAPI)",
+      "command": "node",
+      "args": ["src/mcp-servers/job-search/server.js"],
+      "envKeys": ["RAPIDAPI_KEY", "RAPIDAPI_JSEARCH_HOST"]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr); // phones: time sits under the message
+  align-items: start;
+  gap: $space-3;
+  padding: $space-3 0;
+  animation: enter 240ms ease both;
+
+  @include up(md) {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  // timeline connector
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: calc(#{$space-3} + 32px);
+    bottom: -#{$space-1};
+    width: 2px;
+    background: $color-border;
+  }
+}
+
+.icon,
+.spinner {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary-line;
+  color: $color-primary-text;
+}
+
+.spinner {
+  border: 3px solid $color-primary-soft;
+  border-top-color: $color-primary-text;
+  background: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+.body {
+  min-width: 0;
+  padding-top: $space-1;
+}
+
+.message {
+  color: $color-text;
+  overflow-wrap: anywhere;
+}
+
+.pending .message {
+  padding-top: $space-1;
+  color: $color-text-muted;
+}
+
+.meta {
+  margin-top: 2px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.time {
+  grid-column: 2;
+  margin-top: -#{$space-2};
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  @include up(md) {
+    grid-column: auto;
+    margin-top: 0;
+    padding-top: $space-1;
+  }
+}
+
+.queries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  margin-top: $space-2;
+
+  li {
+    padding: 2px $space-2;
+    border-radius: $radius-pill;
+    background: $color-primary-soft;
+    color: $color-primary-text;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.done .icon {
+  background: $color-primary;
+  border-color: $color-primary-text;
+  color: $color-text-inverse;
+}
+
+.done .message {
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+}
+
+.error .icon {
+  background: $color-danger-soft;
+  border-color: rgba($color-danger, 0.3);
+  color: $color-danger;
+}
+
+.error .message {
+  font-weight: $font-weight-semibold;
+  color: $color-danger;
+}
+
+.retry .icon {
+  background: $color-warning-soft;
+  border-color: rgba($color-warning, 0.25);
+  color: $color-warning;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

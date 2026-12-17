@@ -1,0 +1,61 @@
+@use 'sass:map';
+@use 'breakpoints' as *;
+@use 'variables' as *;
+
+// Mobile-first media query: @include up(md) { ... }
+@mixin up($name) {
+  $width: map.get($breakpoints, $name);
+  @if not $width {
+    @error "Unknown breakpoint `#{$name}`";
+  }
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// Visible keyboard focus ring (only for keyboard users)
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+    outline-offset: $offset;
+  }
+}
+
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// Hidden visually, still read by screen readers
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

@@ -1,0 +1,146 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-6;
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-areas: 'main sidebar';
+    align-items: start;
+  }
+}
+
+.main {
+  @include up(lg) {
+    grid-area: main;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include up(lg) {
+    grid-area: sidebar;
+    position: sticky;
+    top: calc(64px + #{$space-4});
+  }
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+}
+
+.version {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.saved,
+.unsaved {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.saved {
+  color: $color-success;
+}
+
+.unsaved {
+  color: $color-warning;
+}
+
+.buttons {
+  display: grid;
+  gap: $space-2;
+  grid-template-columns: minmax(0, 1fr);
+
+  // Two columns on tablets, with the primary action across the full width
+  @include up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.connect {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  font-size: $font-size-sm;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.notice {
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  background: $color-success-soft;
+  color: $color-success;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+.meta {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  a {
+    color: $color-primary-text;
+  }
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-primary-text;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  @include focus-ring;
+}
+
+.confirmText {
+  margin-bottom: $space-3;
+  font-size: $font-size-sm;
+}
+
+.apply {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-primary-text;
+}
+
+.reminder {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

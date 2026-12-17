@@ -1,0 +1,88 @@
+.card {
+  @include card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4 $space-5;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    border-color: $color-border-strong;
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+
+  // Keyboard focus on the title button highlights the whole card
+  &:focus-within {
+    outline: 3px solid $color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.role {
+  min-width: 0;
+  font-size: $font-size-md;
+}
+
+.open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-ink;
+  font: inherit;
+  font-weight: $font-weight-bold;
+  text-align: left;
+  @include truncate(2);
+
+  // Stretch the click target over the whole card
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-lg;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.company {
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  @include truncate;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1 $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.salary {
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.noSalary {
+  font-style: italic;
+}
+
+.footer {
+  margin-top: $space-2;
+  padding-top: $space-2;
+  border-top: 1px solid $color-border;
+}

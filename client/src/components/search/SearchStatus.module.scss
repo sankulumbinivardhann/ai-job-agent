@@ -1,0 +1,33 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 2px $space-2;
+  border-radius: $radius-pill;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+  background: $color-neutral-soft;
+  color: $color-neutral;
+}
+
+.queued,
+.running {
+  background: $color-primary-soft;
+  color: $color-primary-hover;
+}
+
+.completed {
+  background: $color-success-soft;
+  color: $color-success;
+}
+
+.failed {
+  background: $color-danger-soft;
+  color: $color-danger;
+}
+
+.cancelled {
+  background: $color-warning-soft;
+  color: $color-warning;
+}

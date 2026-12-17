@@ -1,0 +1,30 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 3px $space-3 3px $space-2;
+  border-radius: $radius-pill;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.matched {
+  background: $color-success-soft;
+  color: $color-success;
+}
+
+.missing {
+  background: $color-surface;
+  border: 1px dashed $color-border-strong;
+  color: $color-text-muted;
+}

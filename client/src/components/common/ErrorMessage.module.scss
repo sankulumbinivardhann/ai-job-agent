@@ -1,0 +1,27 @@
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1px solid rgba($color-danger, 0.3);
+  border-left: 4px solid $color-danger;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+}
+
+.title {
+  font-weight: $font-weight-semibold;
+  color: $color-danger;
+}
+
+.message {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.extra {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+}

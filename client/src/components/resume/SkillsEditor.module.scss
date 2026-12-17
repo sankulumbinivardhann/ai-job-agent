@@ -1,0 +1,124 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding-top: $space-5;
+  border-top: 1px solid $color-border;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+}
+
+.count {
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-1 $space-1 $space-3;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary-hover;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: $font-size-md;
+    line-height: 1;
+
+    &:hover {
+      background: rgba($color-primary, 0.15);
+    }
+
+    @include focus-ring(1px);
+  }
+}
+
+.input {
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  background: $color-surface;
+  min-height: 40px;
+
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+    outline-offset: 0;
+    border-color: $color-focus;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-danger;
+  }
+
+  &:disabled {
+    background: $color-bg;
+  }
+}
+
+.years {
+  max-width: 120px;
+}
+
+.help {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.summary {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.roles {
+  padding-left: $space-5;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.notice {
+  font-size: $font-size-sm;
+  color: $color-success;
+  min-height: 1.4em;
+}
+
+.buttons {
+  display: flex;
+  gap: $space-2;
+  margin-left: auto;
+}

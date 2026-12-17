@@ -1,0 +1,59 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+// Styled like a sheet of paper
+.textarea {
+  width: 100%;
+  min-height: 28rem;
+  padding: $space-6 $space-5;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-ink;
+  font: inherit;
+  font-size: $font-size-md;
+  line-height: 1.7;
+  resize: vertical;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  transition: border-color $transition-base;
+
+  @include focus-ring;
+
+  &:focus-visible {
+    border-color: $color-primary-text;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+
+  @include up(md) {
+    padding: $space-8 $space-10;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1 $space-4;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.warn {
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+}
+
+.shortcut {
+  display: none;
+
+  @include up(md) {
+    display: inline;
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,190 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-8 $space-4;
+  border: 2px dashed $color-border-strong;
+  border-radius: $radius-lg;
+  background: $color-bg;
+  text-align: center;
+  transition:
+    border-color $transition-fast,
+    background-color $transition-fast;
+}
+
+.dragOver {
+  border-color: $color-primary-text;
+  background: $color-primary-soft;
+}
+
+.disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.dropTitle {
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+}
+
+.dropHint {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-bottom: $space-2;
+}
+
+// <label> styled as a button so the native file input stays keyboard accessible
+%label-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+}
+
+.labelButtonPrimary {
+  @extend %label-button;
+  min-height: 42px;
+  padding: $space-3 $space-5;
+  font-size: $font-size-md;
+  background: $color-primary;
+  color: $color-text-inverse;
+  box-shadow: 0 6px 16px -6px rgba(117, 89, 221, 0.55);
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+
+.labelButton {
+  @extend %label-button;
+  background: $color-primary-soft;
+  color: $color-primary-text;
+  border: 1px solid $color-primary-line;
+
+  &:hover {
+    background: $color-primary-line;
+  }
+}
+
+// The hidden input is what receives focus; show the ring on its label.
+input:focus-visible + .labelButton,
+input:focus-visible + .labelButtonPrimary {
+  outline: 3px solid $color-focus;
+  outline-offset: 2px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  min-width: 0;
+}
+
+.fileIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 52px;
+  border-radius: $radius-sm;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary-line;
+  color: $color-primary-text;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+.fileMeta {
+  min-width: 0;
+}
+
+.fileName {
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+  @include truncate;
+}
+
+.fileDate {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+
+  p {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+  max-width: 360px;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  border-radius: $radius-pill;
+  background: $color-border;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: $color-primary;
+    transition: width $transition-base;
+  }
+}
+
+.pulse {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $color-primary;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}

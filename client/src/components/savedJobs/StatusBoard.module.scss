@@ -1,0 +1,201 @@
+// One column per status: stacked on phones, 2 per row on tablets, 4 on desktop.
+.board {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-lg;
+  background: $color-subtle;
+  border: 1px solid $color-border;
+}
+
+// A small coloured dot before each column title identifies the status
+.saved {
+  --status-color: #{$color-primary};
+}
+.applied {
+  --status-color: #{$color-success};
+}
+.interview {
+  --status-color: #c07a00;
+}
+.rejected {
+  --status-color: #{$color-neutral};
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-1;
+
+  h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-md;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-color, #{$color-border-strong});
+    }
+  }
+}
+
+.count {
+  min-width: 26px;
+  padding: 2px $space-2;
+  border-radius: $radius-pill;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  text-align: center;
+}
+
+.emptyColumn {
+  padding: $space-4 $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  border-radius: $radius-md;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-2;
+
+  h3 {
+    min-width: 0;
+    font-size: $font-size-md;
+  }
+}
+
+.title {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: $font-weight-bold;
+  color: $color-ink;
+  text-align: left;
+  @include truncate(2);
+
+  &:hover {
+    color: $color-primary-text;
+    text-decoration: underline;
+  }
+
+  @include focus-ring;
+}
+
+.company {
+  font-weight: $font-weight-medium;
+}
+
+.meta {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.appliedOn {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-success;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-top: $space-2;
+
+  textarea {
+    width: 100%;
+    padding: $space-2;
+    border: 1px solid $color-border-strong;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 3px solid $color-focus;
+      outline-offset: 0;
+    }
+  }
+}
+
+.noteText {
+  padding: $space-2;
+  border-radius: $radius-sm;
+  background: $color-warning-soft;
+  font-size: $font-size-sm;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.linkButton {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-primary-text;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include focus-ring;
+}
+
+.row {
+  display: flex;
+  gap: $space-2;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  margin-top: $space-2;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border;
+}

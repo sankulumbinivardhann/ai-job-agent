@@ -1,0 +1,26 @@
+// Global styles. Component styles live in *.module.scss next to each component.
+@use 'base/reset';
+@use 'base/typography';
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Keyboard users can jump straight to the page content
+.skip-link {
+  position: absolute;
+  top: $space-2;
+  left: $space-2;
+  z-index: $z-modal + 1;
+  padding: $space-2 $space-4;
+  background: $color-ink;
+  color: $color-text-inverse;
+  border-radius: $radius-sm;
+  transform: translateY(-200%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: translateY(0);
+    color: $color-text-inverse;
+  }
+}

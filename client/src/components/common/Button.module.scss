@@ -1,0 +1,115 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast,
+    box-shadow $transition-fast;
+
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.sm {
+  border-radius: $radius-sm;
+  padding: $space-2 $space-3;
+  font-size: $font-size-sm;
+  min-height: 34px;
+}
+.md {
+  padding: $space-3 $space-5;
+  font-size: $font-size-md;
+  min-height: 42px;
+}
+.lg {
+  padding: $space-4 $space-6;
+  font-size: $font-size-lg;
+  min-height: 52px;
+}
+
+.primary {
+  background: $color-primary;
+  color: $color-text-inverse;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 6px 14px -6px rgba($color-primary, 0.55);
+
+  &:hover:not(:disabled) {
+    background: $color-primary-hover;
+    color: $color-text-inverse;
+  }
+}
+
+// Light purple: the default for everything that is not the one main action
+.secondary {
+  background: $color-primary-soft;
+  color: $color-primary-text;
+  border-color: $color-primary-line;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-line;
+    color: $color-ink;
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: $color-text-muted;
+
+  &:hover:not(:disabled) {
+    background: $color-subtle;
+    color: $color-ink;
+  }
+}
+
+.danger {
+  background: $color-surface;
+  color: $color-danger;
+  border-color: rgba($color-danger, 0.4);
+
+  &:hover:not(:disabled) {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

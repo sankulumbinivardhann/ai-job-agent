@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 3px $space-2;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-bold;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.md {
+  font-size: $font-size-sm;
+}
+
+.lg {
+  padding: $space-1 $space-3;
+  font-size: $font-size-md;
+}
+
+.label {
+  font-size: 0.8em;
+  font-weight: $font-weight-medium;
+}
+
+.high {
+  background: $color-success-soft;
+  color: $color-success;
+}
+
+.medium {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.low {
+  background: $color-neutral-soft;
+  color: $color-neutral;
+}
