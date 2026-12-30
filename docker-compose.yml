@@ -1,0 +1,58 @@
+# Runs the whole app: MongoDB + Node API (with the MCP job-search server inside) + nginx client.
+#
+#   docker compose up -d --build        build and start, then open http://localhost:5173
+#   docker compose push server client   push both images to Docker Hub (see README)
+#
+# Optional variables (set in your shell, or in a .env file next to this compose file):
+#   DOCKERHUB_USERNAME   Docker Hub account the images are tagged for   (default: jobagent)
+#   TAG                  image tag                                      (default: latest)
+#   CLIENT_PORT          host port for the app                          (default: 5173)
+#   MONGODB_URI_DOCKER   database the API uses inside Docker            (default: the mongo service below)
+#                        set it to your Atlas URI to use Atlas instead.
+
+name: job-agent
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  server:
+    build: ./server
+    image: ${DOCKERHUB_USERNAME:-jobagent}/job-agent-server:${TAG:-latest}
+    restart: unless-stopped
+    init: true # reaps the MCP child process and forwards stop signals
+    # Your existing server/.env is read at runtime; it is never copied into the image.
+    env_file: ./server/.env
+    environment:
+      # Overrides for the container network (everything else comes from server/.env)
+      PORT: "4000"
+      MONGODB_URI: ${MONGODB_URI_DOCKER:-mongodb://mongo:27017/job-agent}
+    expose:
+      - "4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build: ./client
+    image: ${DOCKERHUB_USERNAME:-jobagent}/job-agent-client:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://server:4000
+    # 5173 matches CLIENT_URL and the Google OAuth redirect URIs used in development
+    ports:
+      - "${CLIENT_PORT:-5173}:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

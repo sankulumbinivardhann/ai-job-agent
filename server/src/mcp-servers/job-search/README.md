@@ -12,30 +12,33 @@ MCP client (this project's Gemini agent, Claude Desktop, Cursor, MCP Inspector).
 ## Setup
 
 1. Subscribe to JSearch on RapidAPI (a free tier exists) and copy your key.
-2. Install and configure:
-
-```bash
-npm install
-cp .env.example .env
-```
+2. Set the two variables below in a `.env` file:
 
 ```
 RAPIDAPI_KEY=<your RapidAPI key>
 RAPIDAPI_JSEARCH_HOST=jsearch.p.rapidapi.com
 ```
 
-Requires Node.js 20.12+ (uses `process.loadEnvFile`). Environment variables passed by the
-client take precedence over `.env`.
+Inside this project they are already in `server/.env`, so nothing extra is needed: the backend
+passes them to the server, and `npm run mcp:job-search` (run from `server/`) reads `server/.env`.
+Only when using this server on its own, outside the project, run `npm install` here and create a
+`.env` next to `server.js`.
+
+Requires Node.js 20.12+ (uses `process.loadEnvFile`, which reads `.env` from the current working
+directory). Environment variables passed by the client take precedence over `.env`.
 
 ## Test with MCP Inspector
 
+Inside this project, run this from the `server/` folder (it uses `server/.env`):
+
 ```bash
-npm run inspect
+npm run mcp:job-search
 ```
+
+When using the server on its own, run `npm run inspect` in this folder instead (it uses the `.env` here).
 
 Open the URL it prints, click **Connect**, then **Tools → List Tools**. Run `search_jobs` with
 e.g. `{ "query": "Node.js Developer", "location": "Bangalore", "country": "in" }`.
-From the parent backend folder you can also run `npm run mcp:job-search`.
 
 ## Tools
 

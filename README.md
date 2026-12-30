@@ -108,12 +108,7 @@ The redirect URIs point at the Vite dev server on purpose. Vite proxies `/auth` 
 
 ### 3. Environment variables
 
-Copy the example files and fill them in:
-
-```bash
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
+Create a `.env` file in `server/` and another in `client/`, and fill them in as shown below. Both are gitignored, so your keys are never committed.
 
 In `server/.env`:
 
@@ -198,6 +193,67 @@ I wanted this to be safe to actually use with a real resume and a real Google ac
 - Resume text and job descriptions are treated as untrusted when sent to Gemini, so text inside a job posting can't steer the agent. Everything the model returns is validated before it's used.
 - There are rate limits on login, searches, AI drafts, uploads and exports, and only one search can run per user at a time.
 - Tokens, cookies and resume text are never written to the logs.
+
+## Running with Docker
+
+The repo includes a Docker setup for the whole app:
+
+| File | What it does |
+| --- | --- |
+| `server/Dockerfile` | Node API image. The MCP job-search server runs inside it as a child process. |
+| `client/Dockerfile` | Builds the React app and serves it with nginx. |
+| `client/nginx.conf.template` | Serves the app and forwards `/api` and `/auth` to the API, so everything is on one origin. |
+| `docker-compose.yml` | Runs MongoDB, the API and the client together. |
+| `server/.dockerignore`, `client/.dockerignore` | Keep `.env` files and `node_modules` out of the images. |
+
+Your `.env` files are **never copied into the images**. Compose reads `server/.env` when the container starts, so images you push to Docker Hub contain no secrets.
+
+### Start it
+
+With Docker Desktop running, from the `job-agent` folder:
+
+```bash
+docker compose up -d --build
+```
+
+Then open http://localhost:5173. It uses the same port as `npm run dev`, so your `CLIENT_URL` and Google OAuth redirect URIs work unchanged. Stop the Vite dev server first, because both use port 5173.
+
+- Compose starts its own MongoDB and points the API at it. To use Atlas instead, set `MONGODB_URI_DOCKER` to your Atlas URI before starting.
+- Logs: `docker compose logs -f server`
+- Demo data: `docker compose exec server node scripts/seed.js --email you@gmail.com`
+- Stop: `docker compose down` (add `-v` to also delete the database volume)
+
+Keep `NODE_ENV=development` in `server/.env` when running on plain `http://localhost`. With `production`, cookies are marked secure and are only sent over HTTPS, so login would not work without HTTPS.
+
+### Push the images to Docker Hub
+
+1. Create the repositories `job-agent-server` and `job-agent-client` on Docker Hub, or let the first push create them.
+2. Log in, then build and push. Replace `your-username` with your Docker Hub username.
+
+```bash
+docker login
+```
+
+PowerShell:
+
+```powershell
+$env:DOCKERHUB_USERNAME = "your-username"
+$env:TAG = "1.0.0"
+docker compose build server client
+docker compose push server client
+```
+
+Bash:
+
+```bash
+export DOCKERHUB_USERNAME=your-username TAG=1.0.0
+docker compose build server client
+docker compose push server client
+```
+
+This pushes `your-username/job-agent-server:1.0.0` and `your-username/job-agent-client:1.0.0`. Leave out `TAG` to push `latest`. Push only `server` and `client`, because `mongo` is the official image.
+
+To run the pushed images on another machine, copy `docker-compose.yml` and a `server/.env` there, set the same `DOCKERHUB_USERNAME` and `TAG`, then run `docker compose pull` and `docker compose up -d`.
 
 ## Deploying
 

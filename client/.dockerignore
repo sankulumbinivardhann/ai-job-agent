@@ -1,0 +1,11 @@
+# Keep secrets, local installs and build output out of the image.
+# .env is excluded so a localhost VITE_API_BASE_URL is never baked into the production build.
+.env
+.env.*
+node_modules
+dist
+*.log
+.git
+.gitignore
+Dockerfile
+.dockerignore

@@ -1,0 +1,12 @@
+# Keep secrets, local installs and dev-only files out of the image
+.env
+.env.*
+node_modules
+**/node_modules
+tests
+coverage
+*.log
+.git
+.gitignore
+Dockerfile
+.dockerignore
