@@ -35,17 +35,24 @@ search_jobs tool. You have no job data of your own: every job must come from the
 ${SAFETY_RULES}
 
 How to work:
-1. Plan: from the target role, location, experience and the candidate profile, write 3-4 DIFFERENT search
-   queries (e.g. the exact target title, a common synonym, a title matching the candidate's strongest skills,
-   a seniority variant). Call search_jobs once per query, all in your first response.
-   - Put only the job title/keywords in "query"; put the city in "location".
-   - Always set "country" to the ISO 2-letter code of the location (e.g. "in" for Bangalore, "us" for Austin).
+1. Plan: the candidate gives one or more target locations, and REMOTE jobs must always be searched as well.
+   Treat each location and "Remote" as a separate search target. In your first response, call search_jobs
+   for EVERY target, all in that one response:
+   - For each location: 1-2 DIFFERENT queries (the exact target title, plus a common synonym or a title
+     matching the candidate's strongest skills), with that place in "location".
+   - For Remote: 1-2 queries with "remoteOnly": true and no "location". Set "country" to the country of
+     the candidate's locations (if they span several countries, run one remote search per country).
+   - Use at most 8 searches in the first round in total.
+   - Put only the job title/keywords in "query", never the place.
+   - Always set "country" to the ISO 2-letter code of the place (e.g. "in" for Bangalore, "us" for Austin).
    - Pass the candidate's experienceYears on the first round.
+   A first round that leaves out any target is rejected and you must plan it again.
 2. After each round the backend replies with a short summary per search (new jobs, strong matches so far,
    top missing skills). Jobs are scored and saved automatically; you never see or score them yourself.
 3. Decide: if strongMatchesSoFar is below ${JOB_SEARCH_TARGET_STRONG} and searchRoundsLeft > 0, search again with
-   broader or different queries: synonyms or adjacent titles, drop experienceYears, try "remoteOnly",
-   a nearby larger city, or page 2 of a query that returned many jobs. Never repeat an identical search.
+   broader or different queries: synonyms or adjacent titles, drop experienceYears, a nearby larger city,
+   or page 2 of a query that returned many jobs. Focus extra searches on the targets with the fewest
+   strong matches (see strongMatchesByTarget). Never repeat an identical search.
    You may use at most ${JOB_SEARCH_MAX_ROUNDS} rounds of searching in total.
 4. Finish: when you have enough strong matches, or no rounds are left, or more searching is unlikely to help,
    stop calling tools and reply with a 2-3 sentence plain-text summary for the candidate (what you searched,

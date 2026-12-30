@@ -10,7 +10,7 @@ import {
   truncate,
 } from './normalize.js';
 
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 40_000; // JSearch can take 10s+ at busy times; must stay below the MCP client's 45s tool timeout
 export const SOURCE_ID = 'jsearch';
 
 // Maps years of experience to JSearch's job_requirements filter.
@@ -127,7 +127,12 @@ export function normalizeJob(raw, { descriptionLimit } = {}) {
   };
 }
 
-const rawJobsOf = (body) => (Array.isArray(body?.data) ? body.data : []);
+// /search-v2 returns { data: { jobs: [...] } }; /job-details still returns { data: [...] }.
+const rawJobsOf = (body) => {
+  if (Array.isArray(body?.data)) return body.data;
+  if (Array.isArray(body?.data?.jobs)) return body.data.jobs;
+  return [];
+};
 
 /**
  * @param {{ query: string, location?: string, country?: string, experienceYears?: number,
@@ -136,7 +141,8 @@ const rawJobsOf = (body) => (Array.isArray(body?.data) ? body.data : []);
 export async function searchJobs({ query, location, country, experienceYears, page = 1, remoteOnly, datePosted, descriptionLimit }) {
   // JSearch works best with the location inside the query text ("node developer in Bangalore").
   const fullQuery = location ? `${query} in ${location}` : query;
-  const body = await request('/search', {
+  // JSearch retired /search (it now returns 404); /search-v2 takes the same parameters.
+  const body = await request('/search-v2', {
     query: fullQuery,
     page,
     num_pages: 1,

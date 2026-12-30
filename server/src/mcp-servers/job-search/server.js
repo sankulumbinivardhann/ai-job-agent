@@ -48,7 +48,7 @@ server.registerTool(
       'Omit `experienceYears` to broaden a search that returns too few jobs.',
     inputSchema: {
       query: z.string().trim().min(2).max(120).describe('Job title or keywords, e.g. "React Developer". Do not include the location.'),
-      location: z.string().trim().min(2).max(100).optional().describe('City, region or "Remote", e.g. "Bangalore".'),
+      location: z.string().trim().min(2).max(100).optional().describe('City or region, e.g. "Bangalore". Leave out for remote searches.'),
       country: z
         .string()
         .regex(/^[A-Za-z]{2}$/)
@@ -96,7 +96,7 @@ server.registerTool(
       'Returns the full details of one job, including the complete (untrimmed) description. ' +
       'Pass the `externalId` exactly as returned by search_jobs (e.g. "jsearch:abc123").',
     inputSchema: {
-      externalId: z.string().trim().min(3).max(300).describe('The job externalId from search_jobs.'),
+      externalId: z.string().trim().min(3).max(1000).describe('The job externalId from search_jobs.'),
       country: z.string().regex(/^[A-Za-z]{2}$/).optional().describe('Country code used in the original search.'),
     },
     annotations: { readOnlyHint: true, openWorldHint: true },

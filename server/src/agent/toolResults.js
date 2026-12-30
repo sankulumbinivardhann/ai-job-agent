@@ -16,7 +16,8 @@ const httpUrl = z.string().max(2048).refine(isHttpUrl, 'Must be an http(s) URL')
 const clipped = (max) => z.string().transform((s) => s.trim().slice(0, max));
 
 const toolJobSchema = z.object({
-  externalId: z.string().min(1).max(200),
+  // JSearch /search-v2 job ids are long (~420 chars with the "jsearch:" prefix)
+  externalId: z.string().min(1).max(1000),
   dedupeKey: z.string().max(600).optional(),
   title: clipped(300).pipe(z.string().min(1)),
   company: clipped(200).catch('Unknown company'),

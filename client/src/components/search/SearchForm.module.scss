@@ -52,6 +52,98 @@
   color: $color-danger;
 }
 
+.hint {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+// Location tags + the text input share one bordered box that looks like an input.
+.tagBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-1;
+  min-height: 42px;
+  padding: $space-1 $space-2;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  &:focus-within {
+    outline: 3px solid $color-focus;
+    border-color: $color-focus;
+  }
+
+  &[data-invalid] {
+    border-color: $color-danger;
+  }
+
+  // The inner input borrows the box's border instead of drawing its own.
+  .field & input {
+    flex: 1 1 8rem;
+    width: auto;
+    min-width: 8rem;
+    min-height: 32px;
+    padding: 0 $space-1;
+    border: 0;
+    background: transparent;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.tags {
+  display: contents;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 2px $space-2;
+  border: 1px solid $color-primary-line;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary-text;
+  font-size: $font-size-sm;
+  white-space: nowrap;
+
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: $color-primary-line;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-focus;
+    }
+  }
+}
+
+.tagFixed {
+  border-style: dashed;
+  background: transparent;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;

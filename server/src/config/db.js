@@ -1,6 +1,10 @@
+import dns from 'node:dns';
 import mongoose from 'mongoose';
 import { env } from './env.js';
 import { logger } from '../utils/logger.js';
+
+// Node's resolver can't do SRV lookups (mongodb+srv://) through some routers on Windows; use public DNS.
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 // Reject query filters containing operator objects built from user input (NoSQL injection).
 mongoose.set('sanitizeFilter', true);

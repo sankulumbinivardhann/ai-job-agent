@@ -36,6 +36,7 @@ export default function SearchRun() {
   const [loadError, setLoadError] = useState(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelError, setCancelError] = useState(null);
+  const [showSteps, setShowSteps] = useState(false); // agent steps are hidden until the user opens them
   const { steps, connection, endStatus, reconnect } = useAgentStream(id);
 
   const load = useCallback(async () => {
@@ -104,7 +105,19 @@ export default function SearchRun() {
       <div className={styles.layout}>
         <section className={styles.card} aria-labelledby="feed-title">
           <div className={styles.cardHeader}>
-            <h2 id="feed-title">Agent activity</h2>
+            <h2 id="feed-title">
+              <button
+                type="button"
+                className={styles.feedToggle}
+                onClick={() => setShowSteps((open) => !open)}
+                aria-expanded={showSteps}
+                aria-controls="agent-feed"
+              >
+                Agent activity
+                {steps.length > 0 && <span className={styles.stepCount}>{steps.length} steps</span>}
+                <Icon name="chevronDown" size={18} className={`${styles.chevron} ${showSteps ? styles.chevronOpen : ''}`} />
+              </button>
+            </h2>
             <SearchStatus status={running ? 'running' : status} />
           </div>
 
@@ -120,7 +133,9 @@ export default function SearchRun() {
           )}
           {cancelError && <ErrorMessage title="Couldn't cancel" error={cancelError} />}
 
-          <AgentFeed steps={steps} running={running && connection !== 'error'} />
+          <div id="agent-feed" hidden={!showSteps}>
+            <AgentFeed steps={steps} running={running && connection !== 'error'} />
+          </div>
         </section>
 
         <aside className={styles.card} aria-labelledby="stats-title">

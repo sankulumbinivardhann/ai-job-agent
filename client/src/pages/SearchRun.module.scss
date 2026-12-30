@@ -32,6 +32,53 @@
   gap: $space-3;
 }
 
+// "Agent activity ▾": opens and closes the list of agent steps.
+.feedToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  margin: -#{$space-1} -#{$space-2};
+  padding: $space-1 $space-2;
+  border: 0;
+  border-radius: $radius-md;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-soft;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+  }
+}
+
+.stepCount {
+  padding: 1px $space-2;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary-text;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.chevron {
+  color: $color-text-muted;
+  transition: transform 180ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
 .progress {
   height: 4px;
   border-radius: $radius-pill;

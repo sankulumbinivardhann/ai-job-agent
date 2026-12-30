@@ -6,10 +6,23 @@ import { updateCoverLetterSchema, docsConnectQuerySchema } from '../src/validato
 import { idParams } from '../src/validators/common.validator.js';
 
 test('search input is strict and bounded', () => {
-  assert.ok(startSearchSchema.body.safeParse({ role: 'Node.js Developer', location: 'Pune', experienceYears: '4' }).success);
-  assert.ok(!startSearchSchema.body.safeParse({ role: 'Dev', location: 'Pune', experienceYears: 4, admin: true }).success);
-  assert.ok(!startSearchSchema.body.safeParse({ role: 'x'.repeat(101), location: 'Pune', experienceYears: 4 }).success);
-  assert.ok(!startSearchSchema.body.safeParse({ role: 'Dev', location: 'Pune', experienceYears: 99 }).success);
+  const body = startSearchSchema.body;
+  assert.ok(body.safeParse({ role: 'Node.js Developer', locations: ['Pune'], experienceYears: '4' }).success);
+  assert.ok(!body.safeParse({ role: 'Dev', locations: ['Pune'], experienceYears: 4, admin: true }).success);
+  assert.ok(!body.safeParse({ role: 'x'.repeat(101), locations: ['Pune'], experienceYears: 4 }).success);
+  assert.ok(!body.safeParse({ role: 'Dev', locations: ['Pune'], experienceYears: 99 }).success);
+  assert.ok(!body.safeParse({ role: 'Dev', location: 'Pune', experienceYears: 4 }).success, 'old single-location shape');
+});
+
+test('search locations: 1-3 places, Remote and duplicates dropped', () => {
+  const parse = (locations) => startSearchSchema.body.safeParse({ role: 'Dev', locations, experienceYears: 2 });
+  assert.deepEqual(parse(['Bangalore', 'pune', 'Pune', 'Remote']).data.locations, ['Bangalore', 'pune']);
+  assert.deepEqual(parse(['Remote', 'Pune', 'Chennai', 'Delhi']).data.locations, ['Pune', 'Chennai', 'Delhi']);
+  assert.ok(!parse([]).success);
+  assert.ok(!parse(['Remote']).success, 'remote alone: a real place is required');
+  assert.ok(!parse(['Pune', 'Chennai', 'Delhi', 'Mumbai']).success, 'more than 3');
+  assert.ok(!parse(['x'.repeat(51)]).success);
+  assert.ok(!parse('Pune').success, 'must be a list');
 });
 
 test('ObjectIds are validated', () => {

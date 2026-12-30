@@ -48,7 +48,11 @@ export async function startSearch(userId, input) {
       });
     }
 
-    const search = await Search.create({ user: userId, input, status: 'queued' });
+    const search = await Search.create({
+      user: userId,
+      input: { ...input, location: `${input.locations.join(', ')} + Remote` },
+      status: 'queued',
+    });
     const run = runEvents.createRun(search._id, uid);
     // Runs in the background; executeSearch never rejects.
     executeSearch(search, resume.profile, run);

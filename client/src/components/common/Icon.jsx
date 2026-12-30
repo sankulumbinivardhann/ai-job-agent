@@ -13,6 +13,7 @@ const PATHS = {
   external: ['M13.5 4.5h6v6', 'M19.5 4.5 11 13', 'M17 14v5.5H4.5V7H10'],
   arrowLeft: ['M19 12H5', 'M11 6l-6 6 6 6'],
   arrowRight: ['M5 12h14', 'M13 6l6 6-6 6'],
+  chevronDown: ['M6 9l6 6 6-6'],
   menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   clock: ['M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z', 'M12 7.5V12l3 2'],

@@ -9,7 +9,7 @@ It never applies to anything on your behalf. It finds and ranks jobs, and you al
 ## What it does
 
 - **Reads your resume.** Upload a PDF and it pulls out your skills, years of experience and past roles. You can edit any of it if it got something wrong.
-- **Searches for you.** Give it a role, a location and your experience. The agent (Gemini) decides which searches to run, for example "Full Stack Developer", "MERN Developer" and "React Node.js Developer", and widens the search if it doesn't find enough good matches.
+- **Searches for you.** Give it a role, one to three locations and your experience. Remote jobs are always searched too. The agent (Gemini) decides which searches to run, for example "Full Stack Developer", "MERN Developer" and "React Node.js Developer", and widens the search if it doesn't find enough good matches.
 - **Shows its work live.** While a search runs you can watch each step as it happens: which query it ran, how many jobs came back, how many duplicates it dropped.
 - **Scores every job.** Each job gets a match score out of 100, a short reason, and a list of the skills you have and the ones you're missing.
 - **Filters and sorting.** You can filter by minimum score, location and whether the salary is listed, and sort by match or by date. Filters are kept in the URL, so a reload doesn't lose them.
@@ -37,13 +37,13 @@ The interesting part of the project is how the agent gets its data. Job search i
 
 A typical run goes like this:
 
-1. Gemini gets your target role, location and resume summary, and plans 3–4 different searches.
+1. Gemini gets your target role, your locations and resume summary, and plans searches for every location plus remote jobs. If the first plan leaves a location (or remote) out, the backend sends it back to be planned again.
 2. Each search goes through the MCP server, which calls JSearch and returns cleaned-up results.
 3. The backend validates the results, drops duplicates, scores the jobs in small batches and saves them. Gemini doesn't get the raw job list back, only a short summary such as "9 new jobs, 3 strong matches, AWS is a common missing skill".
 4. If there are fewer than 5 strong matches, the agent tries broader queries, for up to 3 rounds.
 5. Every step is streamed to the browser over Server-Sent Events.
 
-The backend enforces hard limits: 3 rounds, 15 tool calls and 2 minutes per search. You can also cancel a search at any time, and everything found up to that point is kept.
+The backend enforces hard limits: 3 rounds per search, plus a tool-call and time budget that grows with the number of locations (from 18 calls and 2.5 minutes for one location up to 26 calls and 4 minutes for three). You can also cancel a search at any time, and everything found up to that point is kept.
 
 Because the MCP server is a separate package with no backend imports, you can also plug it into other MCP clients such as Claude Desktop or Cursor (see its own README).
 
