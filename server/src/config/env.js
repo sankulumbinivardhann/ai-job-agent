@@ -32,7 +32,18 @@ const envSchema = z.object({
   RAPIDAPI_JSEARCH_HOST: required('RAPIDAPI_JSEARCH_HOST'),
 });
 
-const parsed = envSchema.safeParse(process.env);
+// Fewer settings to copy when deployed as one service: the site URL defaults to the URL the
+// host gives the service (Render sets RENDER_EXTERNAL_URL), and the Google callbacks to paths on it.
+const source = { ...process.env };
+source.CLIENT_URL ||= source.RENDER_EXTERNAL_URL;
+if (source.CLIENT_URL) {
+  const base = source.CLIENT_URL.trim().replace(/\/+$/, '');
+  source.GOOGLE_CALLBACK_URL ||= `${base}/auth/google/callback`;
+  source.GOOGLE_DOCS_CALLBACK_URL ||= `${base}/auth/google/docs/callback`;
+}
+source.PORT ||= '4000';
+
+const parsed = envSchema.safeParse(source);
 
 if (!parsed.success) {
   // Print only variable names and reasons, never values.

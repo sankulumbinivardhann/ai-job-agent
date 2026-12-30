@@ -1,0 +1,42 @@
+# Render Blueprint: deploys the whole app (React + API + MCP job search) as ONE web service.
+# Render dashboard → New → Blueprint → pick this repo. Values marked `sync: false` are asked
+# for once during setup and are never stored in the repo.
+services:
+  - type: web
+    name: job-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # CLIENT_URL and the two Google callback URLs default to this service's own Render URL
+      # (RENDER_EXTERNAL_URL). Set them only if you add a custom domain.
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: RAPIDAPI_KEY
+        sync: false
+      - key: RAPIDAPI_JSEARCH_HOST
+        value: jsearch.p.rapidapi.com

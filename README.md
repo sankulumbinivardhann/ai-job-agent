@@ -257,12 +257,17 @@ To run the pushed images on another machine, copy `docker-compose.yml` and a `se
 
 ## Deploying
 
-There are a few things to change for production:
+The app deploys as **one service**: the root `Dockerfile` builds the React app and the Node API serves it (`server/src/frontend.js`), so the page, `/api` and `/auth` share one origin, which the login cookie relies on.
 
-- Set `NODE_ENV=production` and replace every `localhost` URL with your real HTTPS ones, both in `.env` and in the Google OAuth client.
-- Build the frontend with `npm run build` in `client/`.
-- Serve the frontend and the API from the same site, for example one domain with a reverse proxy sending `/api` and `/auth` to Node. The login cookie relies on that.
-- Run a single API instance. Live search updates are held in memory, so several instances would need a shared message queue first.
+### Render
+
+`render.yaml` is a Render Blueprint for that single web service. In the Render dashboard choose **New → Blueprint**, pick this repo and fill in the secrets it asks for (the same values as `server/.env`). `CLIENT_URL` and the Google callback URLs default to the service's own Render URL, so they don't need to be set. Then add that URL to the Google OAuth client: JavaScript origin `https://<service>.onrender.com`, redirect URIs `https://<service>.onrender.com/auth/google/callback` and `https://<service>.onrender.com/auth/google/docs/callback`. MongoDB Atlas must allow connections from anywhere (`0.0.0.0/0`), because Render has no fixed IP.
+
+### Anywhere else
+
+- Build and run the root `Dockerfile` (`docker build -t job-agent .`) with the variables from `server/.env` and `NODE_ENV=production`, behind HTTPS.
+- Set `CLIENT_URL` to the public URL; the Google callback URLs default to `<CLIENT_URL>/auth/google/callback` and `<CLIENT_URL>/auth/google/docs/callback`.
+- Run a single instance. Live search updates are held in memory, so several instances would need a shared message queue first.
 
 ## Common problems
 

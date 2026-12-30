@@ -15,6 +15,7 @@ import { notFound } from './middlewares/notFound.middleware.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 import apiRouter from './routes/index.js';
 import { oauthRouter } from './routes/auth.routes.js';
+import { createFrontend, isApiPath } from './frontend.js';
 
 export function createApp() {
   const app = express();
@@ -22,8 +23,15 @@ export function createApp() {
   if (env.isProd) app.set('trust proxy', 1); // behind one reverse proxy (secure cookies, real IPs)
   app.set('query parser', 'simple'); // no nested objects from query strings
 
+  // 0. The built React app, when deployed as one service (see Dockerfile at the project root).
+  //    Handles only non-API paths, before sessions/CSRF, so static files never touch the database.
+  const frontend = createFrontend();
+  if (frontend) app.use((req, res, next) => (isApiPath(req.path) ? next() : frontend(req, res, next)));
+
   // 1. Security headers. The API returns only JSON, so the CSP can be locked down completely.
+  //    (When the web app is served too, its pages get their own headers from frontend.js.)
   app.use(
+    frontend ? ['/api', '/auth'] : '/',
     helmet({
       contentSecurityPolicy: {
         useDefaults: false,
